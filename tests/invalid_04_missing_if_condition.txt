@@ -1,0 +1,10 @@
+// EXPECT: lexical=0 syntax=1
+// An if statement with an empty condition.
+class Student {
+    public static void main() {
+        int age = 20;
+        if () {
+            age = age + 1;
+        }
+    }
+}

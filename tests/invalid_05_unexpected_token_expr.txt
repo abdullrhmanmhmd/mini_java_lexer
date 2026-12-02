@@ -1,0 +1,8 @@
+// EXPECT: lexical=0 syntax=1
+// Two operators in a row: '*' cannot start an operand.
+class Calc {
+    public static void main() {
+        int total = 5 + * 3;
+        total = total * 2;
+    }
+}

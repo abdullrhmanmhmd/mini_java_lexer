@@ -1,0 +1,14 @@
+// EXPECT: lexical=3 syntax=2
+// Phase 01 errors. The lexer reports them and leaves the bad text out of the
+// token stream; the parser still runs on the remaining tokens without crashing.
+//   line 9: '#' is skipped and causes no syntax error,
+//   line 10: '2nd' is dropped, so the parser then sees "int = 5;",
+//   line 11: the unclosed string is dropped, so the declaration has no value.
+class LexDemo {
+    public static void main() {
+        int count = 10; #
+        int 2nd = 5;
+        String name = "Ali;
+        count = count + 1;
+    }
+}

@@ -1,0 +1,11 @@
+// EXPECT: lexical=0 syntax=1
+// The sample program with the ';' after "int age = 20" missing.
+// The error is reported and the following if-statement is still parsed.
+class Student {
+    public static void main() {
+        int age = 20
+        if (age >= 18) {
+            age = age + 1;
+        }
+    }
+}

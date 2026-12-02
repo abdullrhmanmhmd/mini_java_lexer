@@ -1,0 +1,35 @@
+// EXPECT: lexical=0 syntax=0
+// Arrays, method calls, field access and complex nested expressions.
+class Matrix {
+    int[] data;
+
+    public static void main() {
+        int[] a;
+        int[][] grid;
+        Matrix m;
+        Matrix[] all;
+        int i = 0, b = 3, x = 1, y = 2;
+        a[0] = 1;
+        a[i + 1] = a[i] * 2;
+        grid[i][i + 1] = 7;
+        float result = a[i + 1] * (b - foo(x, y).bar());
+        boolean ok = !(a[0] >= b) || x != y && -x < 0;
+        m.data[i] = m.size(a[0], grid[1][2]) + 1;
+        m.show();
+        show(m.size(i, b), "done", true);
+        all[0].data[1] = - -x % (y / 2);
+        String s = "Ali";
+        char c = 'Z';
+    }
+
+    public int size(int n, int[] values) {
+        return n + values[0] * 2 - (n / 2) % 3;
+    }
+
+    public Matrix copy(Matrix other) {
+        return other;
+    }
+
+    public void show() {
+    }
+}

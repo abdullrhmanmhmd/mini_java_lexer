@@ -1,0 +1,19 @@
+// EXPECT: lexical=0 syntax=3
+// Errors in class members: field without a name, parameters without a comma,
+// and a method without a return type. Each member is recovered separately.
+class Shapes {
+    public int = 5;
+    int width = 3;
+
+    public void area(int w int h) {
+        width = w * h;
+    }
+
+    public static report() {
+        width = 0;
+    }
+
+    public void ok() {
+        width = width + 1;
+    }
+}

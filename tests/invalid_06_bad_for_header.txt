@@ -1,0 +1,10 @@
+// EXPECT: lexical=0 syntax=1
+// The ';' between the for-loop initializer and the condition is missing.
+class Loop {
+    public static void main() {
+        int sum = 0;
+        for (int i = 0 i < 10; i = i + 1) {
+            sum = sum + i;
+        }
+    }
+}

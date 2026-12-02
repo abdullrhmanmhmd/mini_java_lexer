@@ -22,7 +22,20 @@ The lexer prints tokens, an identifier symbol table, and errors. The first two i
 - `inputs/`: the assignment sample, additional valid programs, and error examples.
 - `report.pdf`: the required brief report; `report.md` is its editable text version.
 
-## Use in Phase 2
+## Phase 2: syntax analyzer
+
+```text
+python main.py tests/valid_01_sample.txt            # lexer + parser, prints the parse tree
+python main.py tests/invalid_07_multiple_errors.txt # reports several syntax errors
+python main.py <file> --tokens                      # also show the token stream
+python run_tests.py -v                              # check every program in tests/
+```
+
+- `syntax_parser.py`: recursive-descent parser with panic-mode error recovery.
+- `parse_tree.py`: the `ParseNode` tree that Phase 3 will walk.
+- `main.py`: the driver. `REPORT.md` describes the grammar (EBNF) and the design.
+
+## Use in Phase 2 (lexer API)
 
 ```python
 from lexer import Lexer

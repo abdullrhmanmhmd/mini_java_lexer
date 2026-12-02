@@ -1,0 +1,9 @@
+// EXPECT: lexical=0 syntax=1
+// The method body is missing its closing '}', so the class's '}' closes
+// the method and the class itself is never closed.
+class Student {
+    public static void main() {
+        int age = 20;
+        age = age + 1;
+
+}

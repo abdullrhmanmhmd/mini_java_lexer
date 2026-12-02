@@ -1,0 +1,14 @@
+// EXPECT: lexical=0 syntax=5
+// Five independent errors; panic-mode recovery reports all of them in one run.
+class Multi {
+    public static void main() {
+        int a = 1
+        int b = (a + ;
+        while (a < 10 {
+            a = a + 1;
+        }
+        foo(a b);
+        a 5;
+        b = a * 2;
+    }
+}

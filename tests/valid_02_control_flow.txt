@@ -1,0 +1,41 @@
+// EXPECT: lexical=0 syntax=0
+// Control flow: dangling else, else-if chain, while, nested for, empty for parts.
+class ControlFlow {
+    public static void main() {
+        int x = 5;
+        int y = 0;
+        // Dangling else: this 'else' belongs to the inner 'if (y > 0)'.
+        if (x > 0)
+            if (y > 0)
+                x = 1;
+            else
+                x = -1;
+        if (x == 1) {
+            y = 10;
+        } else if (x == -1) {
+            y = 20;
+        } else {
+            y = 30;
+        }
+        while (x < 10 && !(y == 0)) {
+            x = x + 1;
+            if (x % 2 == 0) { y = y - 1; }
+        }
+        for (int i = 0; i < 3; i = i + 1) {
+            for (y = 0; y <= i; y = y + 1)
+                x = x * 2;
+        }
+        for (; x > 0; ) {
+            x = x - 1;
+        }
+        {
+            int inner = 1;
+        }
+        return;
+    }
+
+    public int sign(int n) {
+        if (n < 0) return -1;
+        return 1;
+    }
+}

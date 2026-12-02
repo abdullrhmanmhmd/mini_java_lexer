@@ -1,0 +1,10 @@
+// EXPECT: lexical=0 syntax=1
+// Missing ')' after the if condition; the body is still parsed.
+class Student {
+    public static void main() {
+        int age = 20;
+        if (age >= 18 {
+            age = age + 1;
+        }
+    }
+}

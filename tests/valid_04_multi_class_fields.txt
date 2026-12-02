@@ -1,0 +1,41 @@
+// EXPECT: lexical=0 syntax=0
+// Several classes, fields with and without initializers, static members.
+class Counter {
+    public static int total = 0;
+    int step = 2 * (3 + 4);
+    float rate = 0.5;
+    boolean active = true;
+    String label = "counter";
+    char grade;
+    int[] history;
+    Student owner;
+
+    public void increment() {
+        total = total + step;
+    }
+
+    public static int getTotal() {
+        return total;
+    }
+}
+
+class Student {
+    String name;
+    int age = 18;
+
+    public boolean isAdult() {
+        return age >= 18;
+    }
+}
+
+class App {
+    public static void main() {
+        Counter c;
+        Student s;
+        c.increment();
+        int t = Counter.getTotal() + s.age;
+        if (s.isAdult()) {
+            c.owner = s;
+        }
+    }
+}
