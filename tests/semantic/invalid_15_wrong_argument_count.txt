@@ -1,0 +1,12 @@
+// EXPECT: lexical=0 syntax=0 semantic=2
+// Calls with too few and too many arguments.
+class Demo {
+    public static void main() {
+        int a = add(1);
+        int b = add(1, 2, 3);
+    }
+
+    public static int add(int x, int y) {
+        return x + y;
+    }
+}

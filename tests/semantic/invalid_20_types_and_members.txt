@@ -1,0 +1,19 @@
+// EXPECT: lexical=0 syntax=0 semantic=5
+// Extra checks: an unknown class used as a type, a missing field, member
+// access on a primitive, a class name used as a value, and arr.length on a
+// non-array.
+class Point {
+    int x;
+}
+
+class Demo {
+    public static void main() {
+        Studnt s;
+        Point p;
+        int n = 3;
+        int y = p.z;
+        n.show();
+        int k = Point;
+        int len = n.length;
+    }
+}

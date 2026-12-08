@@ -1,0 +1,34 @@
+// EXPECT: lexical=0 syntax=0 semantic=9
+// Several errors in one program; analysis continues after each one.
+//  * Each of the 4 uses of the undeclared 'ghost' is reported once (4 errors).
+//    The expressions that use it get the 'error' type, so '+', '*', '>', '&&',
+//    the initializers, the if condition and the argument of twice() produce
+//    NO extra errors.
+//  * a = "text", b = a + 1, undefinedMethod(a), arr[2.5] and the missing
+//    return in broken() are 5 more errors. '* 2' after undefinedMethod(a)
+//    is not reported again.
+class Multi {
+    public static void main() {
+        int a = ghost + 5 * 2;
+        boolean b = (ghost > 3) && true;
+        if (ghost) {
+            a = 1;
+        }
+        int c = twice(ghost);
+        a = "text";
+        b = a + 1;
+        float f = undefinedMethod(a) * 2;
+        int[] arr;
+        arr[2.5] = 1;
+    }
+
+    public static int twice(int n) {
+        return n * 2;
+    }
+
+    public static int broken(int n) {
+        if (n > 0) {
+            return n;
+        }
+    }
+}

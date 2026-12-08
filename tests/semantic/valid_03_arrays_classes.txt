@@ -1,0 +1,50 @@
+// EXPECT: lexical=0 syntax=0 semantic=0
+// Arrays, array length, several classes, fields of objects, instance and
+// static method calls with arguments, and methods used before declaration.
+class Student {
+    String name;
+    int age;
+    int[] marks;
+
+    public int total() {
+        int sum = 0;
+        for (int i = 0; i < marks.length; i = i + 1) {
+            sum = sum + marks[i];
+        }
+        return sum;
+    }
+
+    public float average() {
+        return total() / 3.0;           // calls a method of the same class
+    }
+}
+
+class School {
+    Student[] students;
+    int size;
+
+    public static void main() {
+        School school;
+        Student best;
+        int[][] grid;
+        int i = 0;
+        grid[i][i + 1] = 7;
+        school.students[0] = best;
+        school.students[i].marks[2] = grid[0][1] * 2;
+        best.name = "Ali";
+        best.age = best.age + 1;
+        float avg = school.students[0].average();
+        boolean ok = School.isPassing(avg) || best.total() > 100;
+        report(best, 3);
+    }
+
+    public static boolean isPassing(float average) {
+        return average >= 50;
+    }
+
+    public static void report(Student s, int times) {
+        while (times > 0) {
+            times = times - 1;
+        }
+    }
+}

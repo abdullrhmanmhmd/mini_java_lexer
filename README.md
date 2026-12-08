@@ -25,15 +25,30 @@ The lexer prints tokens, an identifier symbol table, and errors. The first two i
 ## Phase 2: syntax analyzer
 
 ```text
-python main.py tests/valid_01_sample.txt            # lexer + parser, prints the parse tree
 python main.py tests/invalid_07_multiple_errors.txt # reports several syntax errors
 python main.py <file> --tokens                      # also show the token stream
+python main.py <file> --parse-tree                  # also show the plain parse tree
 python run_tests.py -v                              # check every program in tests/
 ```
 
 - `syntax_parser.py`: recursive-descent parser with panic-mode error recovery.
-- `parse_tree.py`: the `ParseNode` tree that Phase 3 will walk.
-- `main.py`: the driver. `REPORT.md` describes the grammar (EBNF) and the design.
+- `parse_tree.py`: the `ParseNode` tree; Phase 3 adds `type` and `symbol` to its nodes.
+- `REPORT.md` describes the grammar (EBNF) and the parser design.
+
+## Phase 3: semantic analyzer
+
+```text
+python main.py tests/semantic/valid_02_overloading_widening.txt  # symbol table + annotated tree
+python main.py tests/semantic/invalid_00_assignment_sample.txt   # the three sample errors
+python main.py <file> --symbols                                   # on errors, also dump the symbol table
+```
+
+`main.py` runs lexer -> parser -> semantic analyzer; the analyzer runs only when there are no lexical or syntax errors.
+
+- `types_util.py`: type names, literal types, `compatible()` and the operator type rules.
+- `symbol_table.py`: `Symbol`, `Scope` and the scoped `SymbolTable` with its dump.
+- `semantic_analyzer.py`: two passes over the parse tree (declarations, then bodies).
+- `tests/semantic/`: 4 valid programs, 20 invalid ones (one or more per rule) and the assignment sample.
 
 ## Use in Phase 2 (lexer API)
 

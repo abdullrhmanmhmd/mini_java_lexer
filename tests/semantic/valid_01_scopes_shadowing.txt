@@ -1,0 +1,43 @@
+// EXPECT: lexical=0 syntax=0 semantic=0
+// Nested scopes, a local shadowing a field, sibling blocks reusing a name,
+// and a loop variable reused by a second loop after the first one ended.
+class Scopes {
+    int count = 10;
+    float rate = 1.5;
+
+    public static void main() {
+        int total = 0;
+        {
+            int inner = 1;
+            {
+                int deeper = inner + total;
+                total = deeper;
+            }
+        }
+        {
+            int inner = 2;          // a different 'inner': the first block ended
+            total = total + inner;
+        }
+        for (int i = 0; i < 3; i = i + 1) {
+            total = total + i;
+        }
+        for (int i = 10; i > 0; i = i - 1) {   // 'i' again: the first loop ended
+            int step = 2;
+            total = total - step;
+        }
+        if (total > 0) {
+            int sign = 1;
+        } else {
+            int sign = -1;
+        }
+    }
+
+    public int shadow() {
+        int count = 5;              // shadows the field 'count'
+        return count + 1;
+    }
+
+    public float useField() {
+        return rate * count;        // the fields, int widened to float
+    }
+}

@@ -1,0 +1,16 @@
+// EXPECT: lexical=0 syntax=0 semantic=2
+// Calls whose argument types match no declared parameter list
+// (float -> int is not allowed; neither overload accepts a String).
+class Demo {
+    public static void main() {
+        int a = add(1.5, 2);
+        show("hello");
+    }
+
+    public static int add(int x, int y) {
+        return x + y;
+    }
+
+    public static void show(int n) { }
+    public static void show(boolean b) { }
+}

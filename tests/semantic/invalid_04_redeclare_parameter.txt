@@ -1,0 +1,19 @@
+// EXPECT: lexical=0 syntax=0 semantic=3
+// A local that redeclares a parameter, a local that redeclares a variable of
+// an enclosing block of the same method, and two parameters with one name.
+class Demo {
+    public static void main() {
+    }
+
+    public int area(int width, int height) {
+        int width = 3;
+        int result = 0;
+        if (height > 0) {
+            int result = width * height;
+        }
+        return result;
+    }
+
+    public void pair(int a, float a) {
+    }
+}

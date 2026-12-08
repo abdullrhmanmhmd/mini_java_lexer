@@ -1,0 +1,7 @@
+// EXPECT: lexical=0 syntax=0 semantic=1
+// No 'public static void main': this main is not static.
+class Demo {
+    public void main() {
+        int x = 1;
+    }
+}

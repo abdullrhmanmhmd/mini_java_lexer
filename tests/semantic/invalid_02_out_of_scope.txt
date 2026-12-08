@@ -1,0 +1,16 @@
+// EXPECT: lexical=0 syntax=0 semantic=2
+// A for-loop variable used after the loop, and a block variable used after
+// its block.
+class Demo {
+    public static void main() {
+        int sum = 0;
+        for (int i = 0; i < 10; i = i + 1) {
+            sum = sum + i;
+        }
+        sum = sum + i;
+        {
+            int temp = 3;
+        }
+        sum = temp;
+    }
+}

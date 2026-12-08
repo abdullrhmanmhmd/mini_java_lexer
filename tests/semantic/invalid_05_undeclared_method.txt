@@ -1,0 +1,15 @@
+// EXPECT: lexical=0 syntax=0 semantic=3
+// Calls to methods that do not exist: unqualified, through an object, and
+// through a class name.
+class Helper {
+    public int value() { return 1; }
+}
+
+class Demo {
+    public static void main() {
+        Helper h;
+        print(5);
+        int v = h.getValue();
+        Helper.reset();
+    }
+}

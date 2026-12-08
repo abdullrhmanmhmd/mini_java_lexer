@@ -1,0 +1,10 @@
+// EXPECT: lexical=0 syntax=0 semantic=2
+// Indexing variables that are not arrays.
+class Demo {
+    public static void main() {
+        int x = 5;
+        String name = "Ali";
+        int y = x[0];
+        name[1] = "b";
+    }
+}

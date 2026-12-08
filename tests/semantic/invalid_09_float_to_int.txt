@@ -1,0 +1,11 @@
+// EXPECT: lexical=0 syntax=0 semantic=3
+// float values stored in int places (only int -> float widening is allowed).
+class Demo {
+    public static void main() {
+        int count = 2.5;
+        int total = 0;
+        float rate = 1.5;
+        total = rate;
+        total = total * rate;
+    }
+}

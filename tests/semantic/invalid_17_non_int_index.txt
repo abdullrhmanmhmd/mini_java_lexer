@@ -1,0 +1,10 @@
+// EXPECT: lexical=0 syntax=0 semantic=3
+// Array indexes that are not int.
+class Demo {
+    public static void main() {
+        int[] marks;
+        int a = marks[1.5];
+        marks[true] = 3;
+        int b = marks["0"];
+    }
+}

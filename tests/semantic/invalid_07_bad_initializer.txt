@@ -1,0 +1,11 @@
+// EXPECT: lexical=0 syntax=0 semantic=4
+// Initializers whose type does not match the declared type.
+class Demo {
+    int limit = "ten";
+
+    public static void main() {
+        int age = "Ali";
+        boolean ready = 1;
+        char c = "A";                    // double quotes: a String, not a char
+    }
+}

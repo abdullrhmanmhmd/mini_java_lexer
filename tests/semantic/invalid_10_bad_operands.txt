@@ -1,0 +1,11 @@
+// EXPECT: lexical=0 syntax=0 semantic=5
+// Operators applied to operands of the wrong types.
+class Demo {
+    public static void main() {
+        int sum = 5 + true;
+        boolean notNumber = !5;
+        boolean both = 1 && true;
+        boolean less = "a" < 3;
+        int negative = -false;
+    }
+}

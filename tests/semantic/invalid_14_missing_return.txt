@@ -1,0 +1,22 @@
+// EXPECT: lexical=0 syntax=0 semantic=3
+// Non-void methods that do not return a value on every path.
+class Demo {
+    public static void main() {
+    }
+
+    public int noElse(int n) {          // if without else
+        if (n > 0) {
+            return 1;
+        }
+    }
+
+    public int loopOnly(int n) {        // a loop does not count
+        while (n > 0) {
+            return n;
+        }
+    }
+
+    public String empty() {             // no return at all
+        int x = 1;
+    }
+}

@@ -1,0 +1,8 @@
+// EXPECT: lexical=0 syntax=0 semantic=1
+// A void method may not return a value.
+class Demo {
+    public static void main() {
+        int x = 1;
+        return x;
+    }
+}

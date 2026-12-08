@@ -1,0 +1,14 @@
+class Student {
+    public static void main() {
+        int age = 20;
+        String name = "Ali";
+        age = "Ali";
+        if (age) {
+            total = 5;
+        }
+    }
+}
+// The sample from the assignment: a String assigned to an int, an int used
+// as a condition, and the undeclared variable 'total'. (The EXPECT line is at
+// the end so the line numbers match the assignment text.)
+// EXPECT: lexical=0 syntax=0 semantic=3

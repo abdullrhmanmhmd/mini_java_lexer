@@ -1,0 +1,39 @@
+// EXPECT: lexical=0 syntax=0 semantic=0
+// Overloaded methods, int -> float widening and String concatenation.
+class MathUtil {
+    public static void main() {
+        float grade = 85;                // int literal widened to float
+        float half = grade / 2;          // float / int -> float
+        int whole = 7 / 2;               // int / int -> int
+        grade = whole;                   // int variable widened to float
+        int a = add(1, 2);               // add(int, int)
+        float b = add(1.5, 2.5);         // add(float, float)
+        float c = add(1, 2.5);           // only add(float, float) accepts it
+        float d = scale(3);              // int argument widened to float
+        String label = "total: " + a;    // String + int -> String
+        String text = label + " / " + b + " / " + true;
+        char letter = 'A';
+        boolean same = letter == 'B';
+        boolean mixed = a < b && half >= 1;
+    }
+
+    public static int add(int x, int y) {
+        return x + y;
+    }
+
+    public static float add(float x, float y) {
+        return x + y;
+    }
+
+    public static int add(int x, int y, int z) {
+        return x + y + z;
+    }
+
+    public static float scale(float factor) {
+        return factor * 2;               // returns float
+    }
+
+    public static float toFloat(int n) {
+        return n;                        // int return value widened to float
+    }
+}

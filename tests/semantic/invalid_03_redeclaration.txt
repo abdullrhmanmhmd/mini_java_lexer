@@ -1,0 +1,20 @@
+// EXPECT: lexical=0 syntax=0 semantic=4
+// Names declared twice in the same scope: a variable, a field, a method with
+// the same signature and a class. (Overloading 'f' with other parameter types
+// is allowed and is not an error.)
+class Demo {
+    int size;
+    float size;
+
+    public static void main() {
+        int x = 1;
+        String x = "again";
+    }
+
+    public void f(int a) { }
+    public void f(float a) { }
+    public int f(int b) { return b; }
+}
+
+class Demo {
+}

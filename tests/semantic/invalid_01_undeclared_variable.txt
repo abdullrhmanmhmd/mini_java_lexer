@@ -1,0 +1,9 @@
+// EXPECT: lexical=0 syntax=0 semantic=2
+// Using variables that were never declared.
+class Demo {
+    public static void main() {
+        int x = 5;
+        total = x + 1;
+        x = x + count;
+    }
+}

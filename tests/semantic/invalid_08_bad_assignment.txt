@@ -1,0 +1,16 @@
+// EXPECT: lexical=0 syntax=0 semantic=3
+// Assignments of incompatible types, including an array element and a field.
+class Box {
+    int size;
+}
+
+class Demo {
+    public static void main() {
+        String name = "Ali";
+        int[] marks;
+        Box b;
+        name = 5;
+        marks[0] = "high";
+        b.size = true;
+    }
+}

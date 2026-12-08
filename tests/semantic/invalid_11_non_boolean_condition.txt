@@ -1,0 +1,16 @@
+// EXPECT: lexical=0 syntax=0 semantic=3
+// Conditions of if, while and for that are not boolean.
+class Demo {
+    public static void main() {
+        int age = 20;
+        if (age) {
+            age = 1;
+        }
+        while (age + 1) {
+            age = age - 1;
+        }
+        for (int i = 0; "yes"; i = i + 1) {
+            age = i;
+        }
+    }
+}

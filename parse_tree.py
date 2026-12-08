@@ -8,6 +8,10 @@ walks the same tree, so the structure is deliberately simple:
 * Terminal node (leaf): `name` is the token type ("IDENTIFIER", "SEMICOLON",
   ...), `token` is the Phase 01 Token (lexeme, line, column) and there are no
   children.
+
+Phase 03 adds two fields that the semantic analyzer fills in:
+* `type`   - the data type of an expression node or identifier/literal leaf,
+* `symbol` - the symbol-table entry an identifier refers to.
 """
 
 from __future__ import annotations
@@ -20,13 +24,15 @@ from lexer import Token
 class ParseNode:
     """One node of the parse tree (see the module docstring)."""
 
-    __slots__ = ("name", "token", "children")
+    __slots__ = ("name", "token", "children", "type", "symbol")
 
     def __init__(self, name: str, token: Token | None = None,
                  children: list[ParseNode | None] | None = None):
         self.name = name
         self.token = token
         self.children: list[ParseNode] = []
+        self.type: str | None = None   # set by the semantic analyzer (Phase 03)
+        self.symbol = None             # symbol_table.Symbol, set in Phase 03
         for child in children or []:
             self.add(child)
 
@@ -77,17 +83,29 @@ class ParseNode:
             return f"{self.name} (epsilon)"
         return self.name
 
-    def pretty(self) -> str:
-        """Return the whole tree as indented text, one node per line."""
-        lines = [self.label()]
-        self._pretty_children("", lines)
+    def annotated_label(self) -> str:
+        """label() plus the Phase 03 information, e.g.
+        `IDENTIFIER (age) : int -> variable 'age', declared line 3`."""
+        text = self.label()
+        if self.type is not None:
+            text += f" : {self.type}"
+        if self.symbol is not None:
+            text += f" -> {self.symbol.reference()}"
+        return text
+
+    def pretty(self, annotated: bool = False) -> str:
+        """Return the whole tree as indented text, one node per line.
+        With annotated=True the Phase 03 types and symbol references are shown."""
+        lines = [self.annotated_label() if annotated else self.label()]
+        self._pretty_children("", lines, annotated)
         return "\n".join(lines)
 
-    def _pretty_children(self, prefix: str, lines: list[str]) -> None:
+    def _pretty_children(self, prefix: str, lines: list[str], annotated: bool) -> None:
         for index, child in enumerate(self.children):
             last = index == len(self.children) - 1
-            lines.append(prefix + ("`-- " if last else "|-- ") + child.label())
-            child._pretty_children(prefix + ("    " if last else "|   "), lines)
+            label = child.annotated_label() if annotated else child.label()
+            lines.append(prefix + ("`-- " if last else "|-- ") + label)
+            child._pretty_children(prefix + ("    " if last else "|   "), lines, annotated)
 
     def __repr__(self) -> str:
         return f"ParseNode({self.label()!r}, {len(self.children)} children)"

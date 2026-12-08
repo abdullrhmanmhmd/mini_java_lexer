@@ -1,0 +1,22 @@
+// EXPECT: lexical=0 syntax=0 semantic=3
+// Returned values that do not match the declared return type, and a bare
+// 'return;' in a method that must return a value.
+class Demo {
+    public static void main() {
+    }
+
+    public int count() {
+        return "many";
+    }
+
+    public int half(int n) {
+        return n / 2.0;
+    }
+
+    public boolean check(int n) {
+        if (n > 0) {
+            return;
+        }
+        return false;
+    }
+}
